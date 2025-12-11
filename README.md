@@ -1,4 +1,4 @@
-# MedPro Mobile - Sistema de Gestão para Clínica Médica
+# MedPro Mobile - Sistema de Gestão para Clínica Médica FRONTEND
 
 Este projeto consiste em um aplicativo mobile desenvolvido para
 administração completa de uma clínica médica. Ele permite o
@@ -30,15 +30,6 @@ construída em Spring Boot.
 -   React Navigation (navegação em pilha)
 -   StyleSheet (estilização)
 
-### Backend (API)
-
--   Java 21
--   Spring Boot 3
--   Spring Data JPA e Hibernate
--   MySQL
--   Flyway (controle de migrações)
--   Lombok
--   Bean Validation
 
 ------------------------------------------------------------------------
 
@@ -50,26 +41,9 @@ estão as instruções para executar ambos.
 ### Pré-requisitos
 
 -   Node.js e npm instalados\
--   JDK 21\
--   MySQL em execução\
 -   Um dispositivo móvel com o aplicativo Expo Go instalado ou um
     emulador Android/iOS
 
-### 1. Configuração do Backend (`medpro`)
-
-1.  Crie um banco de dados no MySQL com o nome `medpro_api`.
-2.  Confira as credenciais no arquivo
-    `medpro/src/main/resources/application.properties`. Padrão:
-    -   Usuário: `root`
-    -   Senha: `aluno`
-3.  No terminal, acesse a pasta `medpro` e execute:
-
-``` bash
-cd medpro
-./mvnw spring-boot:run
-```
-
-A API ficará disponível na porta 8080.
 
 ### 2. Configuração do Frontend (`App.clinica`)
 
@@ -77,48 +51,24 @@ A API ficará disponível na porta 8080.
     está rodando.\
     Abra o arquivo `App.clinica/src/Services/api.js`.
 
-2.  Altere a propriedade `baseURL` para o seu endereço IPv4:
 
-``` javascript
-const api = axios.create({
-  baseURL: "http://192.168.1.XX:8080",
-});
-```
-
-### 3. Instalação das Dependências
+### 2. Instalação das Dependências
 
 ``` bash
 cd App.clinica
 npm install
 ```
 
-### 4. Inicializar o Projeto com Expo
+### 3. Inicializar o Projeto com Expo
 
 ``` bash
 npx expo start
 ```
 
-### 5. Execução
+### 4. Execução
 
 Escaneie o QR Code exibido no terminal utilizando o aplicativo Expo Go
 ou utilize o emulador Android.
-
-------------------------------------------------------------------------
-
-## Arquitetura e Considerações Técnicas
-
-### Estrutura do Sistema
-
-O projeto segue o modelo Cliente-Servidor:
-
--   **Frontend:** Responsável pela interface e interação com o usuário.
--   **Backend:** Gerencia persistência, segurança e regras de negócio.
-
-### Integração de Datas com java.time
-
-Para evitar problemas entre `Date` (JavaScript) e
-`LocalDate/LocalDateTime` (Java), foi utilizada padronização ISO-8601,
-garantindo integração sem falhas de conversão.
 
 ------------------------------------------------------------------------
 
