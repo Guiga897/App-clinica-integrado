@@ -45,7 +45,7 @@ estão as instruções para executar ambos.
     emulador Android/iOS
 
 
-### 2. Configuração do Frontend (`App.clinica`)
+### Configuração do Frontend (`App.clinica`)
 
 
 ### 1. Instalação das Dependências
