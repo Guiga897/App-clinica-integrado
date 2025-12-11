@@ -47,25 +47,21 @@ estão as instruções para executar ambos.
 
 ### 2. Configuração do Frontend (`App.clinica`)
 
-1.  Antes de executar o app, verifique o IP da máquina onde o backend
-    está rodando.\
-    Abra o arquivo `App.clinica/src/Services/api.js`.
 
-
-### 2. Instalação das Dependências
+### 1. Instalação das Dependências
 
 ``` bash
 cd App.clinica
 npm install
 ```
 
-### 3. Inicializar o Projeto com Expo
+### 2. Inicializar o Projeto com Expo
 
 ``` bash
 npx expo start
 ```
 
-### 4. Execução
+### 3. Execução
 
 Escaneie o QR Code exibido no terminal utilizando o aplicativo Expo Go
 ou utilize o emulador Android.
