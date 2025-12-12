@@ -51,7 +51,7 @@ estão as instruções para executar ambos.
 ### 1. Instalação das Dependências
 
 ``` bash
-cd App.clinica
+cd app_clinica
 npm install
 ```
 
