@@ -1,72 +1,107 @@
-# MedPro Mobile - Sistema de Gestão para Clínica Médica FRONTEND
+# MedPro Mobile - Gestão de Clínica Médica 🏥
 
-Este projeto consiste em um aplicativo mobile desenvolvido para
-administração completa de uma clínica médica. Ele permite o
-gerenciamento de médicos, pacientes e consultas, integrando um
-aplicativo desenvolvido em React Native com uma API REST robusta
-construída em Spring Boot.
+Aplicativo móvel desenvolvido para o gerenciamento integral de uma clínica médica, permitindo o cadastro de médicos e pacientes, além do agendamento e cancelamento de consultas. O sistema é composto por um aplicativo mobile (React Native) integrado a uma API REST robusta (Spring Boot).
 
-## Funcionalidades
+##  Funcionalidades
 
--   **Gestão de Médicos:** Cadastro, listagem, edição, pesquisa e
-    desativação (remoção lógica) de médicos.
--   **Gestão de Pacientes:** Registro detalhado de pacientes, incluindo
-    endereço, edição de dados e histórico.
--   **Agendamento de Consultas:**
-    -   Validação de regras de negócio (horários permitidos, conflito de
-        agendas, antecedência mínima).
-    -   Possibilidade de selecionar um médico específico ou optar por um
-        profissional aleatório baseado na especialidade.
--   **Cancelamento:** Cancelamento de consultas com justificativa
-    obrigatória.
--   **Busca:** Filtros avançados por nome, CRM ou CPF.
+* **Gestão de Médicos:** Cadastro, listagem, edição, busca e desativação (exclusão lógica) de médicos.
+* **Gestão de Pacientes:** Cadastro completo com endereço, edição e histórico.
+* **Agendamento de Consultas:**
+    * Agendamento com validações de regras de negócio (horário de funcionamento, conflito de horários, antecedência mínima).
+    * Escolha de médico específico ou aleatório por especialidade.
+* **Cancelamento:** Cancelamento de consultas com justificativa.
+* **Busca:** Filtros dinâmicos por nome, CRM ou CPF.
 
-## Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 
-### Frontend (Mobile)
+### Mobile (Frontend)
+* **React Native** com **Expo**
+* **Axios** (Consumo de API)
+* **React Navigation** (Navegação em Stack)
+* **StyleSheet** (Estilização)
 
--   React Native com Expo
--   Axios (consumo da API)
--   React Navigation (navegação em pilha)
--   StyleSheet (estilização)
+### Backend (API)
+* **Java 21**
+* **Spring Boot 3**
+* **Spring Data JPA** & **Hibernate**
+* **MySQL** (Banco de Dados)
+* **Flyway** (Migração de Banco de Dados)
+* **Lombok** (Boilerplate reduction)
+* **Validation** (Bean Validation)
 
+---
 
-------------------------------------------------------------------------
+##  Como executar o projeto
 
-## Como Executar o Projeto
-
-Este repositório contém tanto o frontend quanto o backend. A seguir
-estão as instruções para executar ambos.
+Este repositório contém tanto o backend quanto o frontend. Siga os passos abaixo para rodar a aplicação completa.
 
 ### Pré-requisitos
+* Node.js e npm instalados.
+* JDK 21 instalado.
+* MySQL rodando localmente.
+* Celular com o app **Expo Go** instalado ou Emulador Android/iOS.
 
--   Node.js e npm instalados\
--   Um dispositivo móvel com o aplicativo Expo Go instalado ou um
-    emulador Android/iOS
+### 1. Configurando o Backend (`medpro`)
 
+1.  Crie um banco de dados no MySQL com o nome `medpro_api`.
+2.  Verifique as configurações de acesso no arquivo `medpro/src/main/resources/application.properties`. Por padrão está configurado para:
+    * Usuário: `root`
+    * Senha: `aluno`
+    *(Altere se necessário)*.
+3.  Abra o terminal na pasta `medpro` e execute:
 
-### Configuração do Frontend (`App.clinica`)
+```bash
+cd medpro
+./mvnw spring-boot:run
+```
+O Backend rodará na porta 8080.
 
+### 2. Configurando o Frontend (App.clinica)
 
-### 1. Instalação das Dependências
+1. Antes de rodar, verifique o IP da sua API. Abra o arquivo App.clinica/src/Services/api.js.
 
-``` bash
-cd app_clinica
+2. Altere a baseURL para o endereço IPv4 da sua máquina (não use localhost se for testar no celular físico):
+
+```JavaScript
+
+// Exemplo
+const api = axios.create({
+  baseURL: "[http://192.168.1.](http://192.168.1.)XX:8080", 
+});
+```
+
+### 3. Abra um novo terminal na pasta App.clinica e instale as dependências:
+
+```Bash
+
+cd App.clinica
 npm install
+
 ```
 
-### 2. Inicializar o Projeto com Expo
+### 4. Inicie o projeto Expo:
 
-``` bash
+```Bash
+
 npx expo start
-```
 
-### 3. Execução
+````
 
-Escaneie o QR Code exibido no terminal utilizando o aplicativo Expo Go
-ou utilize o emulador Android.
+### 5. Escaneie o QR Code com o app Expo Go no seu celular ou pressione a para abrir no emulador Android.
 
-------------------------------------------------------------------------
+##  Arquitetura e Soluções Técnicas
+### Estrutura
+O projeto segue uma arquitetura Cliente-Servidor:
+
+* Frontend: Responsável pela UI/UX, consome os endpoints REST e trata os dados para exibição.
+
+* Backend: Responsável pela persistência, segurança e, principalmente, pelas Regras de Negócio (ex: validações complexas de agendamento).
+
+### O Desafio do java.time 
+Um dos desafios técnicos foi a integração entre o objeto Date do JavaScript e as classes LocalDate/LocalDateTime do Java.
+
+* Solução: Implementamos a padronização via ISO-8601. O Frontend formata as datas para strings compatíveis antes de enviar o JSON, e o Backend utiliza anotações e conversores padrão do Spring para deserializar corretamente, garantindo integridade temporal sem erros de fuso horário.
+
 
 ## Autores
 
